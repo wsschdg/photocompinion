@@ -1,0 +1,459 @@
+/* ===== Brand tokens ===== */
+  :root {
+    --cream: #F5EFE6;
+    --cream-deep: #EFE6D8;
+    --brown: #5A4636;
+    --brown-soft: #7A6350;
+    --sage: #8A9A86;
+    --sage-soft: #E3E8E1;
+    --line: #D8CDBB;
+    --shadow: 0 6px 24px rgba(90, 70, 54, 0.12);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+  }
+
+  @media (min-width: 500px) {
+    .page { min-height: auto; margin: 24px auto; box-shadow: var(--shadow); border-radius: 22px; overflow: hidden; }
+    body { padding: 0 16px; }
+  }
+
+  /* ===== Header / logo ===== */
+  header {
+    text-align: center;
+    padding: 34px 24px 10px;
+  }
+
+  .logo-slot {
+    /* ── LOGO SPOT: replace the inline SVG below with the uploaded vintage
+       brown camera illustration, e.g. <img src="assets/logo.png" alt="Photo Companion logo" style="width:72px"> ── */
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: var(--brown-soft);
+    margin: 4px 0 0;
+    font-size: 15px;
+  }
+
+  /* ===== Progress indicator ===== */
+  .progress {
+    padding: 18px 24px 6px;
+    display: none;
+  }
+
+  .progress.visible { display: block; }
+
+  .progress-label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brown-soft);
+    margin: 0 0 8px;
+  }
+
+  .progress-track {
+    display: flex;
+    gap: 8px;
+  }
+
+  .progress-track span {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--cream-deep);
+    transition: background 0.4s ease;
+  }
+
+  .progress-track span.done { background: var(--sage); }
+
+  /* ===== Screens ===== */
+  main { flex: 1; padding: 12px 24px 8px; position: relative; }
+
+  .screen {
+    display: none;
+    animation: fadeIn 0.45s ease both;
+  }
+
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.35;
+    margin: 8px 0 10px;
+    text-align: center;
+  }
+
+  .lead {
+    text-align: center;
+    color: var(--brown-soft);
+    font-size: 15.5px;
+    margin: 0 auto 22px;
+    max-width: 340px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 22px 0 10px;
+  }
+
+  /* ===== Home feature icons ===== */
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 26px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #FBF7F0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+  }
+
+  .feature svg { flex: 0 0 auto; }
+
+  .feature p { margin: 0; font-weight: 700; font-size: 15px; }
+  .feature small { display: block; font-weight: 400; color: var(--brown-soft); font-size: 13px; }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.25s ease;
+  }
+
+  .btn-primary {
+    background: var(--brown);
+    color: var(--cream);
+    box-shadow: 0 6px 16px rgba(90, 70, 54, 0.28);
+  }
+
+  .btn-primary:hover { background: #4a3a2c; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--brown);
+    border: 1.5px solid var(--brown);
+    font-weight: 700;
+  }
+
+  .btn-outline:hover { background: rgba(90, 70, 54, 0.06); }
+
+  .btn-row { display: flex; gap: 12px; margin-top: 26px; }
+  .btn-row .btn-outline { flex: 0 0 40%; }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* ===== Cards (session picker) ===== */
+  .cards { display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: #FBF7F0;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    position: relative;
+  }
+
+  .card:hover { transform: translateY(-2px); }
+
+  .card.selected {
+    border-color: var(--sage);
+    background: #F2F5EF;
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .card-head h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .price {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .price small { font-size: 13px; font-family: 'Nunito Sans', sans-serif; color: var(--brown-soft); font-weight: 600; }
+
+  .card ul {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  .card li {
+    font-size: 13.5px;
+    color: var(--brown-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .check-dot {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .card.selected .check-dot { background: var(--sage); border-color: var(--sage); }
+  .card.selected .check-dot::after {
+    content: "";
+    width: 8px; height: 5px;
+    border-left: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(-45deg) translateY(-1px);
+  }
+  .card.selected .price-position { padding-right: 26px; }
+
+  /* ===== Checkbox (bring a friend) ===== */
+  .option-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--sage-soft);
+    border: 1.5px dashed var(--sage);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .option-box:hover { background: #DAE0D6; }
+
+  .option-box input { margin: 3px 0 0; accent-color: var(--sage); width: 18px; height: 18px; }
+
+  .option-box p { margin: 0; font-weight: 700; font-size: 15px; }
+  .option-box small { display: block; font-weight: 400; color: var(--brown-soft); font-size: 13px; }
+
+  /* ===== Choice chips (pose / date / time / location) ===== */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .chip {
+    border: 2px solid var(--line);
+    background: #FBF7F0;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--brown);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .chip:hover { border-color: var(--sage); }
+
+  .chip.selected {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: #fff;
+  }
+
+  /* ===== Summary ===== */
+  .summary {
+    background: #FBF7F0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px 18px;
+    margin: 16px 0 6px;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .summary-row:last-child { border-bottom: none; }
+
+  .summary-row .k { color: var(--brown-soft); font-size: 14px; flex: 0 0 auto; }
+  .summary-row .v { font-weight: 700; text-align: right; font-size: 14.5px; }
+
+  .summary-row.total .k, .summary-row.total .v {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+  }
+  .summary-row.total .v s { display: block; font-weight: 400; color: var(--brown-soft); font-size: 13px; }
+
+  .note {
+    background: var(--sage-soft);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--brown);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 14px 0 4px;
+  }
+
+  /* ===== Form fields ===== */
+  .field { margin: 16px 0 2px; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--brown-soft);
+    margin-bottom: 6px;
+  }
+
+  .field input, .field textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15.5px;
+    color: var(--brown);
+    background: #FBF7F0;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .field input:focus, .field textarea:focus { border-color: var(--sage); }
+  .field textarea { resize: vertical; min-height: 84px; }
+
+  .field .err { display: none; color: #A65B4B; font-size: 12.5px; font-weight: 700; margin-top: 4px; }
+  .field.invalid .err { display: block; }
+  .field.invalid input, .field.invalid textarea { border-color: #A65B4B; }
+
+  /* ===== Radio pills (feedback) ===== */
+  .pill-group { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .pill {
+    border: 2px solid var(--line);
+    background: #FBF7F0;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--brown);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pill.selected { background: var(--sage); border-color: var(--sage); color: #fff; }
+
+  /* ===== Thank-you screens ===== */
+  .center-screen { text-align: center; padding: 40px 8px 10px; }
+
+  .big-icon {
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    background: var(--sage-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .center-screen h1 { font-size: 28px; margin-top: 0; }
+  .center-screen .sub { color: var(--brown-soft); font-size: 15px; max-width: 300px; margin: 0 auto 8px; }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center;
+    padding: 22px 24px 26px;
+    font-size: 12.5px;
+    color: var(--brown-soft);
+  }
+
+  footer .film {
+    letter-spacing: 6px;
+    color: var(--line);
+    font-size: 14px;
+    display: block;
+    margin-bottom: 8px;
+  }
