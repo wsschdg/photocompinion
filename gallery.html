@@ -31,45 +31,154 @@
 
   <main>
     <h1>Client Photos</h1>
-    <p class="lead">A few favorites from recent sessions — casual walks, graduation days, and profile portraits.</p>
+    <p class="lead">Real sessions with real people — café afternoons, festive shoots, and golden-hour walks.</p>
 
     <!-- ===== Filters ===== -->
     <div class="filter-row" id="filters">
       <button class="chip selected" onclick="filterGallery('all', this)">All</button>
-      <button class="chip" onclick="filterGallery('casual', this)">Casual</button>
-      <button class="chip" onclick="filterGallery('graduation', this)">Graduation</button>
-      <button class="chip" onclick="filterGallery('profile', this)">Profile</button>
+      <button class="chip" onclick="filterGallery('outdoor', this)">Outdoor</button>
+      <button class="chip" onclick="filterGallery('indoor', this)">Indoor</button>
+      <button class="chip" onclick="filterGallery('festive', this)">Festive</button>
+      <button class="chip" onclick="filterGallery('night', this)">Night</button>
     </div>
 
     <!-- ===== Photo grid ===== -->
     <div class="gallery-grid" id="grid">
-      <figure data-cat="casual">
-        <img src="assets/campus.jpg" alt="Casual portrait on a tree-lined campus path" loading="lazy" />
-        <figcaption><b>Campus walk</b>Casual · Mini Session</figcaption>
+      <figure data-cat="festive">
+        <img src="assets/photo-01.jpg" alt="Christmas cheer" loading="lazy" />
+        <figcaption><b>Christmas cheer</b>Festive · Dec 2025</figcaption>
       </figure>
-      <figure data-cat="graduation">
-        <img src="assets/graduation.jpg" alt="Graduate in cap and gown holding flowers" loading="lazy" />
-        <figcaption><b>Graduation day</b>Graduation · Full Session</figcaption>
+      <figure data-cat="indoor">
+        <img src="assets/photo-02.jpg" alt="Baguette break" loading="lazy" />
+        <figcaption><b>Baguette break</b>Indoor · Dec 2025</figcaption>
       </figure>
-      <figure data-cat="casual">
-        <img src="assets/lawn.jpg" alt="Student reading on the lawn in afternoon light" loading="lazy" />
-        <figcaption><b>On the lawn</b>Casual · Mini Session</figcaption>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-03.jpg" alt="Under the trees" loading="lazy" />
+        <figcaption><b>Under the trees</b>Outdoor · Dec 2025</figcaption>
       </figure>
-      <figure data-cat="profile">
-        <img src="assets/profile.jpg" alt="Clean studio-style profile portrait" loading="lazy" />
-        <figcaption><b>Profile portrait</b>Profile · Mini Session</figcaption>
+      <figure data-cat="night">
+        <img src="assets/photo-04.jpg" alt="Night flash" loading="lazy" />
+        <figcaption><b>Night flash</b>Night · Dec 2025</figcaption>
       </figure>
-      <figure data-cat="casual">
-        <img src="assets/park.jpg" alt="Autumn portrait on a park path" loading="lazy" />
-        <figcaption><b>Autumn in the park</b>Casual · Full Session</figcaption>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-05.jpg" alt="By the lake" loading="lazy" />
+        <figcaption><b>By the lake</b>Outdoor · Dec 2025</figcaption>
       </figure>
-      <figure data-cat="profile">
-        <img src="assets/library.jpg" alt="Quiet portrait between library bookshelves" loading="lazy" />
-        <figcaption><b>Library light</b>Profile · Full Session</figcaption>
+      <figure data-cat="night">
+        <img src="assets/photo-06.jpg" alt="Vending machine stop" loading="lazy" />
+        <figcaption><b>Vending machine stop</b>Night · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="night">
+        <img src="assets/photo-07.jpg" alt="Soda smile" loading="lazy" />
+        <figcaption><b>Soda smile</b>Night · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-08.jpg" alt="Golden hour walk" loading="lazy" />
+        <figcaption><b>Golden hour walk</b>Outdoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-09.jpg" alt="Café afternoon" loading="lazy" />
+        <figcaption><b>Café afternoon</b>Indoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-10.jpg" alt="Window seat" loading="lazy" />
+        <figcaption><b>Window seat</b>Indoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-11.jpg" alt="Brunch time" loading="lazy" />
+        <figcaption><b>Brunch time</b>Indoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="festive">
+        <img src="assets/photo-12.jpg" alt="By the Christmas tree" loading="lazy" />
+        <figcaption><b>By the Christmas tree</b>Festive · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="night">
+        <img src="assets/photo-13.jpg" alt="Winter whites" loading="lazy" />
+        <figcaption><b>Winter whites</b>Night · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="night">
+        <img src="assets/photo-14.jpg" alt="First snow" loading="lazy" />
+        <figcaption><b>First snow</b>Night · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="night">
+        <img src="assets/photo-15.jpg" alt="City lights" loading="lazy" />
+        <figcaption><b>City lights</b>Night · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-16.jpg" alt="Forest light" loading="lazy" />
+        <figcaption><b>Forest light</b>Outdoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-17.jpg" alt="Lakeside in pink" loading="lazy" />
+        <figcaption><b>Lakeside in pink</b>Outdoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="festive">
+        <img src="assets/photo-18.jpg" alt="Christmas in red" loading="lazy" />
+        <figcaption><b>Christmas in red</b>Festive · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-19.jpg" alt="Little celebration" loading="lazy" />
+        <figcaption><b>Little celebration</b>Indoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-20.jpg" alt="Plaid & cake" loading="lazy" />
+        <figcaption><b>Plaid & cake</b>Indoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-21.jpg" alt="Quiet corner" loading="lazy" />
+        <figcaption><b>Quiet corner</b>Indoor · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="festive">
+        <img src="assets/photo-22.jpg" alt="New Year hanfu" loading="lazy" />
+        <figcaption><b>New Year hanfu</b>Festive · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="festive">
+        <img src="assets/photo-23.jpg" alt="Festive table" loading="lazy" />
+        <figcaption><b>Festive table</b>Festive · Dec 2025</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-24.jpg" alt="Birthday wishes" loading="lazy" />
+        <figcaption><b>Birthday wishes</b>Indoor · Jan 2026</figcaption>
+      </figure>
+      <figure data-cat="night">
+        <img src="assets/photo-25.jpg" alt="Dinner date" loading="lazy" />
+        <figcaption><b>Dinner date</b>Night · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-26.jpg" alt="By the window" loading="lazy" />
+        <figcaption><b>By the window</b>Indoor · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="indoor">
+        <img src="assets/photo-27.jpg" alt="Soft afternoon" loading="lazy" />
+        <figcaption><b>Soft afternoon</b>Indoor · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="festive">
+        <img src="assets/photo-28.jpg" alt="Lantern festival" loading="lazy" />
+        <figcaption><b>Lantern festival</b>Festive · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="festive">
+        <img src="assets/photo-29.jpg" alt="Sweet winter" loading="lazy" />
+        <figcaption><b>Sweet winter</b>Festive · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-30.jpg" alt="Sunshine yellow" loading="lazy" />
+        <figcaption><b>Sunshine yellow</b>Outdoor · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-31.jpg" alt="A bright pause" loading="lazy" />
+        <figcaption><b>A bright pause</b>Outdoor · Feb 2026</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-32.jpg" alt="Among the flowers" loading="lazy" />
+        <figcaption><b>Among the flowers</b>Outdoor · Mar 2026</figcaption>
+      </figure>
+      <figure data-cat="outdoor">
+        <img src="assets/photo-33.jpg" alt="Spring bloom" loading="lazy" />
+        <figcaption><b>Spring bloom</b>Outdoor · Mar 2026</figcaption>
       </figure>
     </div>
 
-    <p class="gallery-note">Sample photos for prototype testing — not real client work.</p>
+    <p class="gallery-note">Client photos shared with permission.</p>
 
     <div class="gallery-cta">
       <a class="btn btn-primary" href="booking.html">Book your session</a>
