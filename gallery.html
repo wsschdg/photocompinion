@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery — Photo Companion</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:wght@400;600;700;800&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== Header / navigation ===== -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg width="38" height="32" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo Companion logo placeholder">
+        <rect x="2" y="12" width="60" height="38" rx="6" stroke="#5A4636" stroke-width="3" fill="#FBF7F0"/>
+        <rect x="22" y="6" width="20" height="8" rx="2" stroke="#5A4636" stroke-width="3" fill="#FBF7F0"/>
+        <circle cx="32" cy="31" r="11" stroke="#5A4636" stroke-width="3" fill="#F5EFE6"/>
+        <circle cx="32" cy="31" r="5" fill="#8A9A86"/>
+        <circle cx="53" cy="20" r="2" fill="#5A4636"/>
+      </svg>
+      <span class="brand-text">Photo Companion<em>Capture More, Together</em></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Client Photos</h1>
+    <p class="lead">A few favorites from recent sessions — casual walks, graduation days, and profile portraits.</p>
+
+    <!-- ===== Filters ===== -->
+    <div class="filter-row" id="filters">
+      <button class="chip selected" onclick="filterGallery('all', this)">All</button>
+      <button class="chip" onclick="filterGallery('casual', this)">Casual</button>
+      <button class="chip" onclick="filterGallery('graduation', this)">Graduation</button>
+      <button class="chip" onclick="filterGallery('profile', this)">Profile</button>
+    </div>
+
+    <!-- ===== Photo grid ===== -->
+    <div class="gallery-grid" id="grid">
+      <figure data-cat="casual">
+        <img src="assets/campus.jpg" alt="Casual portrait on a tree-lined campus path" loading="lazy" />
+        <figcaption><b>Campus walk</b>Casual · Mini Session</figcaption>
+      </figure>
+      <figure data-cat="graduation">
+        <img src="assets/graduation.jpg" alt="Graduate in cap and gown holding flowers" loading="lazy" />
+        <figcaption><b>Graduation day</b>Graduation · Full Session</figcaption>
+      </figure>
+      <figure data-cat="casual">
+        <img src="assets/lawn.jpg" alt="Student reading on the lawn in afternoon light" loading="lazy" />
+        <figcaption><b>On the lawn</b>Casual · Mini Session</figcaption>
+      </figure>
+      <figure data-cat="profile">
+        <img src="assets/profile.jpg" alt="Clean studio-style profile portrait" loading="lazy" />
+        <figcaption><b>Profile portrait</b>Profile · Mini Session</figcaption>
+      </figure>
+      <figure data-cat="casual">
+        <img src="assets/park.jpg" alt="Autumn portrait on a park path" loading="lazy" />
+        <figcaption><b>Autumn in the park</b>Casual · Full Session</figcaption>
+      </figure>
+      <figure data-cat="profile">
+        <img src="assets/library.jpg" alt="Quiet portrait between library bookshelves" loading="lazy" />
+        <figcaption><b>Library light</b>Profile · Full Session</figcaption>
+      </figure>
+    </div>
+
+    <p class="gallery-note">Sample photos for prototype testing — not real client work.</p>
+
+    <div class="gallery-cta">
+      <a class="btn btn-primary" href="booking.html">Book your session</a>
+    </div>
+  </main>
+
+  <footer>
+    <span class="film">❖ ❖ ❖ ❖ ❖</span>
+    Prototype for a school project
+  </footer>
+
+</div>
+
+<script>
+  function filterGallery(cat, el) {
+    document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.querySelectorAll('#grid figure').forEach(fig => {
+      fig.style.display = (cat === 'all' || fig.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

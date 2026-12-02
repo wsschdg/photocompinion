@@ -10,371 +10,72 @@
 <body>
 <div class="page">
 
-  <!-- ===== Header: logo spot + brand ===== -->
-  <header>
-    <div class="logo-slot">
+  <!-- ===== Header / navigation ===== -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
       <!-- LOGO PLACEHOLDER — swap this SVG for the uploaded vintage brown camera illustration -->
-      <svg width="64" height="52" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo Companion logo placeholder">
+      <svg width="38" height="32" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo Companion logo placeholder">
         <rect x="2" y="12" width="60" height="38" rx="6" stroke="#5A4636" stroke-width="3" fill="#FBF7F0"/>
         <rect x="22" y="6" width="20" height="8" rx="2" stroke="#5A4636" stroke-width="3" fill="#FBF7F0"/>
         <circle cx="32" cy="31" r="11" stroke="#5A4636" stroke-width="3" fill="#F5EFE6"/>
         <circle cx="32" cy="31" r="5" fill="#8A9A86"/>
         <circle cx="53" cy="20" r="2" fill="#5A4636"/>
       </svg>
-    </div>
-    <h2 class="brand-name">Photo Companion</h2>
-    <p class="tagline">Capture More, Together</p>
+      <span class="brand-text">Photo Companion<em>Capture More, Together</em></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="booking.html" class="nav-cta">Book Now</a>
+    </nav>
   </header>
 
-  <!-- ===== Progress indicator: Step X of 4 ===== -->
-  <div class="progress" id="progress">
-    <p class="progress-label" id="progressLabel">Step 1 of 4</p>
-    <div class="progress-track" id="progressTrack">
-      <span></span><span></span><span></span><span></span>
-    </div>
-  </div>
-
   <main>
-
-    <!-- ===== Screen 1: Home ===== -->
-    <section class="screen active" id="screen-home">
+    <!-- ===== Hero ===== -->
+    <section class="hero">
       <h1>Great photos of you, with someone who helps you pose.</h1>
       <p class="lead">Affordable 20-minute photo sessions for students. Posing guidance included.</p>
-
-      <div class="features">
-        <div class="feature">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2v5"/><path d="M8.5 12.2h7l2 6.3H6.5z"/></svg>
-          <p><span>Posing guidance included</span><small>Friendly directions, no awkwardness</small></p>
-        </div>
-        <div class="feature">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>
-          <p><span>Student-friendly price</span><small>From just 10元 per session</small></p>
-        </div>
-        <div class="feature">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.6 1.6A4 4 0 0 1 18 18z"/><path d="M12 12v6M9.5 15.5 12 18l2.5-2.5"/></svg>
-          <p><span>Photos delivered online</span><small>Online album within 3 days</small></p>
-        </div>
-      </div>
-
-      <button class="btn btn-primary" onclick="go('session')">Book Now</button>
-    </section>
-
-    <!-- ===== Screen 2: Choose a session ===== -->
-    <section class="screen" id="screen-session">
-      <h1>Choose a session</h1>
-      <p class="lead">Pick the session that fits you. Both include posing guidance.</p>
-
-      <div class="cards">
-        <div class="card" id="card-mini" onclick="selectSession('mini')">
-          <div class="check-dot"></div>
-          <div class="card-head">
-            <h3>Mini Session</h3>
-            <span class="price price-position" id="price-mini">10元</span>
-          </div>
-          <ul>
-            <li><span>20 minutes</span></li>
-            <li><span>10 photos</span></li>
-            <li><span>Posing guide included</span></li>
-          </ul>
-        </div>
-
-        <div class="card" id="card-full" onclick="selectSession('full')">
-          <div class="check-dot"></div>
-          <div class="card-head">
-            <h3>Full Session</h3>
-            <span class="price price-position" id="price-full">18元</span>
-          </div>
-          <ul>
-            <li><span>40 minutes</span></li>
-            <li><span>20 photos</span></li>
-            <li><span>Posing guide included</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <label class="option-box" onclick="event.stopPropagation()">
-        <input type="checkbox" id="friend" onchange="state.friend=this.checked; renderPrices()" />
-        <p><span>Bring a friend (group discount 20% off)</span><small>Share the session and save together</small></p>
-      </label>
-
-      <div class="btn-row">
-        <button class="btn btn-outline" onclick="go('home')">Back</button>
-        <button class="btn btn-primary" id="next-session" disabled onclick="go('details')">Next</button>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="booking.html">Book Now</a>
+        <a class="btn btn-outline" href="gallery.html">View Gallery</a>
       </div>
     </section>
 
-    <!-- ===== Screen 3: Pose style, date, time, location ===== -->
-    <section class="screen" id="screen-details">
-      <h1>Style &amp; schedule</h1>
-
-      <p class="section-title">Pose style</p>
-      <div class="chip-group" id="pose-group">
-        <button class="chip" onclick="selectChip('pose','Casual',this)">Casual</button>
-        <button class="chip" onclick="selectChip('pose','Graduation',this)">Graduation</button>
-        <button class="chip" onclick="selectChip('pose','Social media profile picture',this)">Social media profile picture</button>
+    <!-- ===== Features ===== -->
+    <div class="features">
+      <div class="feature">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2v5"/><path d="M8.5 12.2h7l2 6.3H6.5z"/></svg>
+        <p><span>Posing guidance included</span><small>Friendly directions, no awkwardness</small></p>
       </div>
-
-      <p class="section-title">Date</p>
-      <div class="chip-group" id="date-group">
-        <button class="chip" onclick="selectChip('date','Fri, Dec 4',this)">Fri, Dec 4</button>
-        <button class="chip" onclick="selectChip('date','Sat, Dec 5',this)">Sat, Dec 5</button>
-        <button class="chip" onclick="selectChip('date','Sun, Dec 6',this)">Sun, Dec 6</button>
+      <div class="feature">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg>
+        <p><span>Student-friendly price</span><small>From just 10元 per session</small></p>
       </div>
-
-      <p class="section-title">Time</p>
-      <div class="chip-group" id="time-group">
-        <button class="chip" onclick="selectChip('time','3:30 PM',this)">3:30 PM</button>
-        <button class="chip" onclick="selectChip('time','4:00 PM',this)">4:00 PM</button>
-        <button class="chip" onclick="selectChip('time','4:30 PM',this)">4:30 PM</button>
+      <div class="feature">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.6 1.6A4 4 0 0 1 18 18z"/><path d="M12 12v6M9.5 15.5 12 18l2.5-2.5"/></svg>
+        <p><span>Photos delivered online</span><small>Online album within 3 days</small></p>
       </div>
+    </div>
 
-      <p class="section-title">Location</p>
-      <div class="chip-group" id="location-group">
-        <button class="chip" onclick="selectChip('location','School campus',this)">School campus</button>
-        <button class="chip" onclick="selectChip('location','Nearby park',this)">Nearby park</button>
+    <!-- ===== Gallery teaser ===== -->
+    <section class="teaser">
+      <div class="teaser-head">
+        <h2 class="section-title" style="margin-top:30px">Recent client photos</h2>
+        <a href="gallery.html">See all →</a>
       </div>
-
-      <div class="btn-row">
-        <button class="btn btn-outline" onclick="go('session')">Back</button>
-        <button class="btn btn-primary" id="next-details" disabled onclick="go('confirm')">Next</button>
+      <div class="teaser-grid">
+        <img src="assets/campus.jpg" alt="Client photo: casual campus portrait" loading="lazy" />
+        <img src="assets/graduation.jpg" alt="Client photo: graduation portrait" loading="lazy" />
+        <img src="assets/lawn.jpg" alt="Client photo: reading on the lawn" loading="lazy" />
       </div>
     </section>
-
-    <!-- ===== Screen 4: Confirm ===== -->
-    <section class="screen" id="screen-confirm">
-      <h1>Confirm your booking</h1>
-
-      <div class="summary" id="summary">
-        <div class="summary-row"><span class="k">Session</span><span class="v" id="sum-session">—</span></div>
-        <div class="summary-row"><span class="k">Group discount</span><span class="v" id="sum-discount">—</span></div>
-        <div class="summary-row"><span class="k">Pose style</span><span class="v" id="sum-pose">—</span></div>
-        <div class="summary-row"><span class="k">Date</span><span class="v" id="sum-date">—</span></div>
-        <div class="summary-row"><span class="k">Time</span><span class="v" id="sum-time">—</span></div>
-        <div class="summary-row"><span class="k">Location</span><span class="v" id="sum-location">—</span></div>
-        <div class="summary-row total"><span class="k">Price</span><span class="v" id="sum-price">—</span></div>
-      </div>
-
-      <div class="note">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
-        <span>Your photos will be delivered by online album within 3 days.</span>
-      </div>
-
-      <div class="field" id="field-name">
-        <label for="name">Name</label>
-        <input type="text" id="name" placeholder="e.g. Li Wei" autocomplete="off" />
-        <p class="err">Please enter your name.</p>
-      </div>
-
-      <div class="field" id="field-email">
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="e.g. liwei@example.com" autocomplete="off" />
-        <p class="err">Please enter a valid email.</p>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-outline" onclick="go('details')">Back</button>
-        <button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
-      </div>
-    </section>
-
-    <!-- ===== Screen 5: Thank you ===== -->
-    <section class="screen" id="screen-thanks">
-      <div class="center-screen">
-        <div class="big-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        </div>
-        <h1>You're booked!</h1>
-        <p class="sub">See you soon.</p>
-        <p class="sub" id="thanks-detail" style="font-weight:700;color:#5A4636;margin-top:14px;"></p>
-      </div>
-
-      <p class="section-title" style="margin-top:34px">One more thing…</p>
-      <p class="lead" style="margin-bottom:18px;text-align:left;max-width:none">This is a prototype — your feedback helps us improve the real thing.</p>
-      <button class="btn btn-primary" onclick="go('feedback')">Give feedback</button>
-    </section>
-
-    <!-- ===== Screen 6: Feedback ===== -->
-    <section class="screen" id="screen-feedback">
-      <h1 style="font-size:24px">Quick feedback</h1>
-
-      <p class="section-title">Was anything confusing?</p>
-      <div class="pill-group" id="confusing-group">
-        <button class="pill" onclick="selectPill('confusing','Yes',this)">Yes</button>
-        <button class="pill" onclick="selectPill('confusing','No',this)">No</button>
-      </div>
-      <div class="field" style="margin-top:10px">
-        <textarea id="confusing-text" placeholder="Tell us what confused you (optional)"></textarea>
-      </div>
-
-      <p class="section-title">Would you book this for real?</p>
-      <div class="pill-group" id="real-group">
-        <button class="pill" onclick="selectPill('real','Yes',this)">Yes</button>
-        <button class="pill" onclick="selectPill('real','Maybe',this)">Maybe</button>
-        <button class="pill" onclick="selectPill('real','No',this)">No</button>
-      </div>
-
-      <p class="section-title">How much would you pay for a 20-minute session?</p>
-      <div class="pill-group" id="pay-group">
-        <button class="pill" onclick="selectPill('pay','5元',this)">5元</button>
-        <button class="pill" onclick="selectPill('pay','10元',this)">10元</button>
-        <button class="pill" onclick="selectPill('pay','15元',this)">15元</button>
-        <button class="pill" onclick="selectPill('pay','Other',this)">Other</button>
-      </div>
-
-      <div class="field">
-        <label for="comment">Anything else? (optional)</label>
-        <textarea id="comment" placeholder="Your thoughts, ideas, wishes…"></textarea>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-outline" onclick="go('thanks')">Back</button>
-        <button class="btn btn-primary" onclick="submitFeedback()">Submit</button>
-      </div>
-    </section>
-
-    <!-- ===== Screen 7: Feedback thanks ===== -->
-    <section class="screen" id="screen-done">
-      <div class="center-screen" style="padding-top:70px">
-        <div class="big-icon">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r="1" fill="#8A9A86"/><circle cx="15" cy="9" r="1" fill="#8A9A86"/></svg>
-        </div>
-        <h1>Thank you!</h1>
-        <p class="sub">That's all we needed. Thanks for testing Photo Companion.</p>
-        <button class="btn btn-outline" style="margin-top:26px;max-width:240px;margin-left:auto;margin-right:auto" onclick="resetPrototype()">Start over</button>
-      </div>
-    </section>
-
   </main>
 
-  <!-- ===== Footer ===== -->
   <footer>
     <span class="film">❖ ❖ ❖ ❖ ❖</span>
     Prototype for a school project
   </footer>
 
 </div>
-
-<script>
-  // ===== State (all data is fake, nothing is submitted) =====
-  const state = {
-    session: null,      // 'mini' | 'full'
-    friend: false,
-    pose: null, date: null, time: null, location: null,
-    name: '', email: ''
-  };
-
-  const PRICES = { mini: 10, full: 18 };
-
-  // ===== View routing with progress indicator =====
-  const STEPS = { home: 1, session: 2, details: 3, confirm: 4 };
-
-  function go(view) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById('screen-' + view).classList.add('active');
-    window.scrollTo({ top: 0 });
-
-    const progress = document.getElementById('progress');
-    if (STEPS[view]) {
-      progress.classList.add('visible');
-      document.getElementById('progressLabel').textContent = 'Step ' + STEPS[view] + ' of 4';
-      document.querySelectorAll('#progressTrack span').forEach((el, i) => {
-        el.classList.toggle('done', i < STEPS[view]);
-      });
-    } else {
-      progress.classList.remove('visible');
-    }
-  }
-
-  // ===== Step 2: session cards =====
-  function selectSession(type) {
-    state.session = type;
-    document.getElementById('card-mini').classList.toggle('selected', type === 'mini');
-    document.getElementById('card-full').classList.toggle('selected', type === 'full');
-    document.getElementById('next-session').disabled = false;
-    renderPrices();
-  }
-
-  function renderPrices() {
-    const d = state.friend;
-    document.getElementById('price-mini').innerHTML = d
-      ? '<s style="color:#7A6350;font-weight:400;font-size:15px">10元</s> 8元'
-      : '10元';
-    document.getElementById('price-full').innerHTML = d
-      ? '<s style="color:#7A6350;font-weight:400;font-size:15px">18元</s> 14.4元'
-      : '18元';
-  }
-
-  // ===== Step 3: chip single-select =====
-  function selectChip(key, value, el) {
-    state[key] = value;
-    el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    document.getElementById('next-details').disabled =
-      !(state.pose && state.date && state.time && state.location);
-  }
-
-  // ===== Step 4: confirm =====
-  function buildSummary() {
-    const sessionName = state.session === 'mini' ? 'Mini Session (20 min, 10 photos)' : 'Full Session (40 min, 20 photos)';
-    let price = PRICES[state.session];
-    let priceHtml = price + '元';
-    if (state.friend) {
-      price = Math.round(price * 80) / 100;
-      priceHtml = '<s>' + PRICES[state.session] + '元</s> ' + price + '元';
-    }
-    document.getElementById('sum-session').textContent = sessionName;
-    document.getElementById('sum-discount').textContent = state.friend ? 'Yes — 20% off (bring a friend)' : 'No';
-    document.getElementById('sum-pose').textContent = state.pose || '—';
-    document.getElementById('sum-date').textContent = state.date || '—';
-    document.getElementById('sum-time').textContent = state.time || '—';
-    document.getElementById('sum-location').textContent = state.location || '—';
-    document.getElementById('sum-price').innerHTML = priceHtml;
-  }
-
-  function confirmBooking() {
-    const nameField = document.getElementById('field-name');
-    const emailField = document.getElementById('field-email');
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-
-    nameField.classList.toggle('invalid', !name);
-    emailField.classList.toggle('invalid', !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)));
-
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
-
-    state.name = name;
-    state.email = email;
-    document.getElementById('thanks-detail').textContent =
-      'Hi ' + name.split(' ')[0] + ' — ' + state.date + ' at ' + state.time + ', ' + state.location + '.';
-    go('thanks');
-  }
-
-  // ===== Feedback form =====
-  function selectPill(key, value, el) {
-    state[key] = value;
-    el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('selected'));
-    el.classList.add('selected');
-  }
-
-  function submitFeedback() {
-    // Fake submission — no data is stored anywhere.
-    go('done');
-  }
-
-  // ===== Reset prototype ===== */
-  function resetPrototype() {
-    Object.assign(state, { session: null, friend: false, pose: null, date: null, time: null, location: null, name: '', email: '' });
-    document.getElementById('card-mini').classList.remove('selected');
-    document.getElementById('card-full').classList.remove('selected');
-    document.getElementById('friend').checked = false;
-    document.getElementById('next-session').disabled = true;
-    document.getElementById('next-details').disabled = true;
-    document.querySelectorAll('.chip, .pill').forEach(el => el.classList.remove('selected'));
-    document.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
-    ['name', 'email', 'confusing-text', 'comment'].forEach(id => { document.getElementById(id).value = ''; });
-    renderPrices();
-    go('home');
-  }
-</script>
 </body>
 </html>
