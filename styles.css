@@ -385,3 +385,35 @@ h1 {
 /* ===== Footer ===== */
 footer { text-align: center; padding: 26px 24px 28px; font-size: 12.5px; color: var(--brown-soft); }
 footer .film { letter-spacing: 6px; color: var(--line); font-size: 14px; display: block; margin-bottom: 8px; }
+footer a { color: var(--brown-soft); }
+
+/* ===== Auth, user albums & admin (prototype accounts) ===== */
+.form-card { background: #FBF7F0; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.hint { font-size: 12.5px; color: var(--brown-soft); margin: 6px 0 0; }
+.btn-small { padding: 9px 18px; font-size: 13.5px; }
+.code-row { display: flex; gap: 10px; }
+.code-row input { flex: 1; }
+.code-row .btn { flex: 0 0 auto; white-space: nowrap; }
+.field input[type="file"] { padding: 10px; font-size: 13.5px; }
+
+.user-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 10px 0 20px; }
+
+.badge { display: inline-block; background: var(--sage-soft); color: var(--brown); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 12px; margin-top: 6px; }
+
+.album-card { background: #FBF7F0; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 18px; }
+.album-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.album-cover { width: 72px; height: 88px; object-fit: cover; border-radius: 10px; }
+.album-meta { flex: 1; min-width: 140px; }
+.album-actions { display: flex; flex-direction: column; gap: 8px; }
+.album-grid { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 700px) { .album-grid { grid-template-columns: repeat(4, 1fr); } }
+.download-link { color: var(--sage); font-weight: 700; text-decoration: none; }
+.download-link:hover { text-decoration: underline; }
+
+.empty-state { text-align: center; background: var(--sage-soft); border-radius: var(--radius); padding: 30px 20px; margin-top: 20px; }
+
+.table-wrap { overflow-x: auto; background: #FBF7F0; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 14px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--brown-soft); padding: 12px 10px 8px; white-space: nowrap; }
+.data-table td { padding: 10px; border-top: 1px dashed var(--line); vertical-align: top; }
+.data-table small { color: var(--brown-soft); }

@@ -25,6 +25,7 @@
     <nav class="site-nav">
       <a href="index.html">Home</a>
       <a href="gallery.html">Gallery</a>
+      <a href="user.html">My Photos</a>
       <a href="booking.html" class="nav-cta">Book Now</a>
     </nav>
   </header>
@@ -229,13 +230,14 @@
 
   <footer>
     <span class="film">❖ ❖ ❖ ❖ ❖</span>
-    Prototype for a school project
+    Prototype for a school project · <a href="admin.html">Admin</a>
   </footer>
 
 </div>
 
+<script src="pc-data.js"></script>
 <script>
-  // ===== State (all data is fake, nothing is submitted) =====
+  // ===== State (prototype — bookings go to this browser's localStorage) =====
   const state = {
     session: null, friend: false,
     pose: null, date: null, time: null, location: null,
@@ -319,6 +321,18 @@
 
     state.name = name;
     state.email = email;
+
+    // Save the booking so the admin dashboard can see it (prototype, local only).
+    const sessionName = state.session === 'mini' ? 'Mini Session (20 min, 10 photos)' : 'Full Session (40 min, 20 photos)';
+    let price = PRICES[state.session];
+    if (state.friend) price = Math.round(price * 80) / 100;
+    PC.addBooking({
+      name, email, session: sessionName,
+      pose: state.pose, date: state.date, time: state.time,
+      location: state.location,
+      price: price + '元' + (state.friend ? ' (group 20% off)' : '')
+    });
+
     document.getElementById('thanks-detail').textContent =
       'Hi ' + name.split(' ')[0] + ' — ' + state.date + ' at ' + state.time + ', ' + state.location + '.';
     go('thanks');

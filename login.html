@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign In — Photo Companion</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:wght@400;600;700;800&display=swap" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page page-narrow">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg width="38" height="32" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Photo Companion logo placeholder">
+        <rect x="2" y="12" width="60" height="38" rx="6" stroke="#5A4636" stroke-width="3" fill="#FBF7F0"/>
+        <rect x="22" y="6" width="20" height="8" rx="2" stroke="#5A4636" stroke-width="3" fill="#FBF7F0"/>
+        <circle cx="32" cy="31" r="11" stroke="#5A4636" stroke-width="3" fill="#F5EFE6"/>
+        <circle cx="32" cy="31" r="5" fill="#8A9A86"/>
+        <circle cx="53" cy="20" r="2" fill="#5A4636"/>
+      </svg>
+      <span class="brand-text">Photo Companion<em>Capture More, Together</em></span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="user.html" class="active">My Photos</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="booking-head" style="margin-top:20px">
+      <h1>Sign in / Register</h1>
+      <p class="lead">Use your phone number to see and download your photos after the session.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="field" id="field-phone" style="margin-top:0">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" placeholder="11-digit mobile number" maxlength="11" autocomplete="off" />
+        <p class="err">Please enter an 11-digit phone number starting with 1.</p>
+      </div>
+
+      <div class="field" id="field-code">
+        <label for="code">Verification code</label>
+        <div class="code-row">
+          <input type="text" id="code" placeholder="4–6 digit code" maxlength="6" autocomplete="off" />
+          <button class="btn btn-outline btn-small" id="send-code" onclick="sendCode()">Get code</button>
+        </div>
+        <p class="hint" id="code-hint">Prototype demo — the code is always <b>123456</b>.</p>
+        <p class="err">Wrong code. Hint: it's 123456.</p>
+      </div>
+
+      <button class="btn btn-primary btn-block" style="margin-top:18px" onclick="doLogin()">Sign in</button>
+      <p class="hint" style="margin-top:14px">New number? We'll create your account automatically.</p>
+    </div>
+
+    <div class="note" style="margin-top:18px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A9A86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span>Want to see a sample album? Sign in with demo number <b>13800000001</b>.</span>
+    </div>
+  </main>
+
+  <footer>
+    <span class="film">❖ ❖ ❖ ❖ ❖</span>
+    Prototype for a school project · <a href="admin.html">Admin</a>
+  </footer>
+
+</div>
+
+<script src="pc-data.js"></script>
+<script>
+  let countdown = 0, timer = null;
+
+  function sendCode() {
+    const phone = document.getElementById('phone').value.trim();
+    if (!/^1\d{10}$/.test(phone)) {
+      document.getElementById('field-phone').classList.add('invalid');
+      return;
+    }
+    document.getElementById('field-phone').classList.remove('invalid');
+    if (countdown > 0) return;
+
+    // Fake SMS — no message is actually sent.
+    countdown = 60;
+    const btn = document.getElementById('send-code');
+    btn.disabled = true;
+    document.getElementById('code-hint').innerHTML = 'Code "sent"! Demo code: <b>123456</b>';
+    timer = setInterval(() => {
+      countdown--;
+      btn.textContent = countdown + 's';
+      if (countdown <= 0) {
+        clearInterval(timer);
+        btn.disabled = false;
+        btn.textContent = 'Get code';
+      }
+    }, 1000);
+  }
+
+  function doLogin() {
+    const phone = document.getElementById('phone').value.trim();
+    const code = document.getElementById('code').value.trim();
+    const phoneOk = /^1\d{10}$/.test(phone);
+    const codeOk = code === PC.CODE;
+    document.getElementById('field-phone').classList.toggle('invalid', !phoneOk);
+    document.getElementById('field-code').classList.toggle('invalid', !codeOk);
+    if (!phoneOk || !codeOk) return;
+    PC.login(phone);
+    location.href = 'user.html';
+  }
+</script>
+</body>
+</html>
